@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Undangan Pernikahan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.className+=" js"</script>
+</head>
+<body class="locked">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <g id="leaf"><path d="M0 0C8-10 22-10 30 0C22 10 8 10 0 0Z"/></g>
+  <g id="flower"><ellipse cy="-13" rx="7.5" ry="13"/><ellipse cy="-13" rx="7.5" ry="13" transform="rotate(72)"/><ellipse cy="-13" rx="7.5" ry="13" transform="rotate(144)"/><ellipse cy="-13" rx="7.5" ry="13" transform="rotate(216)"/><ellipse cy="-13" rx="7.5" ry="13" transform="rotate(288)"/><circle r="4.5" fill="#d8a657"/></g>
+  <g id="corner">
+    <path d="M-4 24C58 26 118 66 164 150" fill="none" stroke="#7f9570" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M24 -4C34 58 76 104 138 146" fill="none" stroke="#7f9570" stroke-width="2" stroke-linecap="round"/>
+    <g fill="#8fa77f">
+      <use href="#leaf" transform="translate(34 28) rotate(35) scale(.9)"/>
+      <use href="#leaf" transform="translate(70 44) rotate(-35)"/>
+      <use href="#leaf" transform="translate(92 62) rotate(55)"/>
+      <use href="#leaf" transform="translate(120 92) rotate(-20)"/>
+      <use href="#leaf" transform="translate(142 122) rotate(60)"/>
+      <use href="#leaf" transform="translate(28 50) rotate(70) scale(.8)"/>
+      <use href="#leaf" transform="translate(48 86) rotate(20) scale(.9)"/>
+      <use href="#leaf" transform="translate(78 110) rotate(75) scale(.8)"/>
+      <use href="#leaf" transform="translate(108 128) rotate(15) scale(.8)"/>
+    </g>
+    <use href="#flower" fill="#d98f8f" transform="translate(166 152) scale(1.15)"/>
+    <use href="#flower" fill="#e8b4b0" transform="translate(112 82) scale(.85)"/>
+    <use href="#flower" fill="#d98f8f" transform="translate(60 54) scale(.75)"/>
+    <use href="#flower" fill="#f0d6a8" transform="translate(140 146) scale(.6)"/>
+    <use href="#flower" fill="#e8b4b0" transform="translate(44 102) scale(.7)"/>
+    <circle cx="86" cy="30" r="4" fill="#d98f8f"/><circle cx="26" cy="126" r="4" fill="#d98f8f"/>
+  </g>
+</defs></svg>
+
+<!-- COVER -->
+<section id="cover" data-deco="tl,br" style="background-image:url('img/cover.jpeg')">
+  <div class="cover-box">
+    <p>Undangan Pernikahan</p>
+    <h1 data-bind="title"></h1>
+    <p data-bind="dateLong"></p>
+    <div class="guest">
+      <small>Kepada Yth. Bapak/Ibu/Saudara/i</small>
+      <strong id="guestName">Tamu Undangan</strong>
+      <small>di Tempat</small>
+    </div>
+    <button id="openBtn">Buka Undangan</button>
+  </div>
+</section>
+
+<main>
+  <!-- HERO + COUNTDOWN -->
+  <section id="hero" data-deco="tl,tr,bl,br" style="background-image:url('img/cover.jpeg')">
+    <div class="cover-box">
+      <p>The Wedding of</p>
+      <h1 data-bind="title"></h1>
+      <p data-bind="dateLong"></p>
+      <div id="countdown">
+        <div><b id="cd-d">0</b><span>Hari</span></div>
+        <div><b id="cd-h">0</b><span>Jam</span></div>
+        <div><b id="cd-m">0</b><span>Menit</span></div>
+        <div><b id="cd-s">0</b><span>Detik</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="verse" data-deco="tr,bl">
+    <blockquote data-bind="verse"></blockquote>
+    <cite data-bind="verseRef"></cite>
+  </section>
+
+  <section class="intro">
+    <h2>Syalom</h2>
+    <p data-bind="intro"></p>
+  </section>
+
+  <!-- MEMPELAI -->
+  <section class="couple" id="couple" data-deco="tl,br">
+    <article>
+      <img src="img/pria.jpeg" alt="Mempelai pria">
+      <h2 data-bind="groomName"></h2>
+      <p data-bind="groomParents"></p>
+    </article>
+    <div class="amp">&amp;</div>
+    <article>
+      <img src="img/wanita.jpeg" alt="Mempelai wanita">
+      <h2 data-bind="brideName"></h2>
+      <p data-bind="brideParents"></p>
+    </article>
+  </section>
+
+  <!-- ACARA -->
+  <section class="events" id="events" data-deco="tr,bl">
+    <h2>Save The Date</h2>
+    <div class="event-list" id="eventList"></div>
+    <p class="invite" data-bind="invite"></p>
+  </section>
+
+  <!-- CERITA -->
+  <section class="story" id="story" data-deco="tl,br">
+    <h2>Awal Kisah Kami</h2>
+    <p class="story-lead" data-bind="storyLead"></p>
+    <div id="storyList"></div>
+    <blockquote class="story-end" data-bind="storyEnd"></blockquote>
+    <cite data-bind="storyEndRef"></cite>
+  </section>
+
+  <!-- GALERI -->
+  <section class="gallery" id="gallery" data-deco="tr,bl">
+    <h2>Gallery Foto</h2>
+    <div id="galleryGrid"></div>
+  </section>
+
+  <footer data-deco="tl,tr">
+    <p data-bind="closing"></p>
+    <h2 data-bind="title"></h2>
+  </footer>
+</main>
+
+<!-- Lightbox -->
+<div id="lightbox" hidden><img alt=""></div>
+
+<nav id="nav" hidden>
+  <a href="#hero">Beranda</a><a href="#couple">Mempelai</a><a href="#events">Acara</a><a href="#story">Kisah</a><a href="#gallery">Galeri</a>
+</nav>
+<div id="petals" aria-hidden="true"></div>
+<button id="musicBtn" aria-label="Putar atau jeda musik" hidden>♪</button>
+<audio id="bgm" src="audio/audio.mp3" loop preload="none"></audio>
+
+<script src="script.js"></script>
+</body>
+</html>
